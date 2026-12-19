@@ -1,0 +1,116 @@
+-- MySQL Schema for Gujarat ICU & Multi-speciality Hospital
+CREATE DATABASE IF NOT EXISTS gujarat_icu_hospital CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE gujarat_icu_hospital;
+
+CREATE TABLE IF NOT EXISTS admin_users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(64) NOT NULL UNIQUE,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  full_name VARCHAR(120) NOT NULL,
+  password_hash VARCHAR(256) NOT NULL,
+  role VARCHAR(32) NOT NULL DEFAULT 'staff',
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS hospital_info (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  tagline VARCHAR(200) NOT NULL,
+  address TEXT NOT NULL,
+  city VARCHAR(100) NOT NULL,
+  state VARCHAR(100) NOT NULL,
+  pincode VARCHAR(20) NOT NULL,
+  phone VARCHAR(32) NOT NULL,
+  emergency_phone VARCHAR(32) NOT NULL,
+  whatsapp_number VARCHAR(32) NOT NULL,
+  email VARCHAR(120) NULL,
+  hours_label VARCHAR(120) NOT NULL,
+  google_rating DECIMAL(2,1) NOT NULL DEFAULT 5.0,
+  google_review_count INT NOT NULL DEFAULT 15,
+  map_query VARCHAR(300) NOT NULL,
+  about_intro TEXT NOT NULL,
+  mission TEXT NOT NULL,
+  vision TEXT NOT NULL,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS services (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(140) NOT NULL,
+  slug VARCHAR(140) NOT NULL UNIQUE,
+  short_description TEXT NOT NULL,
+  detailed_description TEXT NOT NULL,
+  icon_name VARCHAR(64) NOT NULL DEFAULT 'HeartPulse',
+  image_url VARCHAR(500) NULL,
+  features_json TEXT NOT NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  display_order INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS doctors (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(160) NOT NULL,
+  qualification VARCHAR(200) NOT NULL,
+  specialization VARCHAR(160) NOT NULL,
+  department VARCHAR(120) NOT NULL,
+  experience VARCHAR(80) NOT NULL,
+  photo_url VARCHAR(500) NULL,
+  availability VARCHAR(120) NOT NULL DEFAULT 'By Appointment',
+  bio TEXT NULL,
+  is_placeholder TINYINT(1) NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  display_order INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS appointments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  reference_code VARCHAR(32) NOT NULL UNIQUE,
+  patient_name VARCHAR(150) NOT NULL,
+  mobile_number VARCHAR(20) NOT NULL,
+  email VARCHAR(150) NULL,
+  department VARCHAR(120) NOT NULL,
+  preferred_date VARCHAR(20) NOT NULL,
+  preferred_time VARCHAR(30) NOT NULL,
+  message TEXT NULL,
+  status VARCHAR(32) NOT NULL DEFAULT 'pending',
+  admin_notes TEXT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  email VARCHAR(150) NULL,
+  subject VARCHAR(200) NOT NULL,
+  message TEXT NOT NULL,
+  status VARCHAR(32) NOT NULL DEFAULT 'unread',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS gallery_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(160) NOT NULL,
+  category VARCHAR(80) NOT NULL,
+  caption TEXT NULL,
+  image_url VARCHAR(500) NOT NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  display_order INT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS testimonials (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  patient_name VARCHAR(140) NOT NULL,
+  rating INT NOT NULL DEFAULT 5,
+  review_text TEXT NOT NULL,
+  source VARCHAR(120) NOT NULL DEFAULT 'Google Review',
+  visit_department VARCHAR(120) NULL,
+  review_date_label VARCHAR(80) NULL,
+  profile_url VARCHAR(500) NULL,
+  is_verified TINYINT(1) NOT NULL DEFAULT 1,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
