@@ -1,35 +1,7 @@
-# Dependencies
-node_modules/
 .venv/
-venv/
-
-# Environment variables
+__pycache__/
+*.pyc
 .env
-.env.*
-!.env.example
-
-# Build files
+node_modules/
 dist/
 build/
-
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Database
-*.db
-*.sqlite3
-
-# Uploads
-backend/uploads/*
-
-# Logs
-*.log
-
-# IDE
-.vscode/
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
